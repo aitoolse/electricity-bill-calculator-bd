@@ -1,0 +1,6 @@
+{
+  "name": "Electricity Bill Calculator BD — AiToolsE",
+  "description": "Calculate Bangladesh residential electricity bills with BERC June 2026 slab rates, 5% VAT, demand charge, meter rent, and full unit-by-unit breakdown.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
