@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "aitoolse-electricity-bill-bd": {
+      "type": "streamable-http",
+      "transport": "streamable-http",
+      "url": "https://electricitybill.aitoolse.com/api/mcp",
+      "description": "Bangladesh residential (LT-A) electricity bill calculator using BERC retail tariff order dated 3 June 2026 (4 June 2026 correction). Estimate only, not an official utility bill.",
+      "tools": ["calculate_electricity_bill"],
+      "tariffSource": "BERC retail tariff order dated 3 June 2026 (4 June 2026 correction), LT-A residential",
+      "disclaimer": "Estimate only, not an official utility bill. Actual DESCO, DPDC, NESCO, BPDB, or Palli Bidyut bills can differ due to meter rent, prepaid rebate, arrears, late fees, sanctioned load, and rounding—check your distributor bill and edit the rates if yours differ."
+    }
+  }
+}

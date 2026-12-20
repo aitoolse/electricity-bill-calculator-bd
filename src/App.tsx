@@ -5,6 +5,7 @@
 
 import { Header } from './components/Header';
 import { CalculatorSection } from './components/CalculatorSection';
+import { ConnectApiSection } from './components/ConnectApiSection';
 import { SeoContentSection } from './components/SeoContentSection';
 import { Footer } from './components/Footer';
 
@@ -54,6 +55,7 @@ export default function App() {
         </section>
 
         <CalculatorSection />
+        <ConnectApiSection />
         <SeoContentSection />
       </main>
 

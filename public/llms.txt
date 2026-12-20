@@ -1,0 +1,33 @@
+# Electricity Bill Calculator BD — AiToolsE
+
+> Bangladesh residential (LT-A) electricity bill estimator with slab-by-slab breakdown, demand charge, meter rent, adjustments, and VAT.
+
+- Web App: https://electricitybill.aitoolse.com/
+- MCP Endpoint (Streamable HTTP JSON-RPC 2.0): https://electricitybill.aitoolse.com/api/mcp
+- REST Endpoint: https://electricitybill.aitoolse.com/api/v1/calculate
+- OpenAPI 3.1 Spec: https://electricitybill.aitoolse.com/openapi.json
+- MCP Manifest: https://electricitybill.aitoolse.com/mcp.json
+
+## Tariff Source & Disclaimer
+- Source: BERC retail tariff order dated 3 June 2026 (4 June 2026 correction), LT-A residential. Demand charge LT-A residential ৳42/kW/month.
+- BPDB Reference: https://bpdb.gov.bd/pages/static-pages/6922df14933eb65569e1fb91
+- Disclaimer: Estimate only, not an official utility bill. Actual DESCO, DPDC, NESCO, BPDB, or Palli Bidyut bills can differ due to meter rent, prepaid rebate, arrears, late fees, sanctioned load, and rounding—check your distributor bill and edit the rates if yours differ.
+
+## MCP Tool: `calculate_electricity_bill`
+- Required input: `units` (number >= 0, kWh)
+- Optional inputs:
+  - `sanctionedLoadKw` (number >= 0, default `2`)
+  - `demandChargeRate` (number >= 0, default `42` Tk/kW/month)
+  - `meterRent` (number >= 0, default `40` Tk/month)
+  - `vatPercent` (number >= 0, default `5`)
+  - `otherCharges` (number, default `0`; may be negative for rebate)
+  - `rates` (object with optional overrides: `lifeline: 4.63`, `step1: 5.26`, `step2: 8.50`, `step3: 9.10`, `step4: 9.62`, `step5: 15.01`, `step6: 17.35`)
+- Rules:
+  - If `units <= 50`: all units are billed at `lifeline` (`4.63`) only.
+  - If `units > 50`: progressive slabs apply (`0–75`, `76–200`, `201–300`, `301–400`, `401–600`, `601+`).
+- Default Example (`units: 250`):
+  - Energy: `1912.00`, Demand: `84.00`, Meter: `40.00`, Subtotal: `2036.00`, VAT (5%): `101.80`, Total: `৳2,137.80`.
+
+## Deep Link Parameters
+Pre-fill the web calculator via URL query parameters:
+`https://electricitybill.aitoolse.com/?units=250&load=2&demandRate=42&meterRent=40&vat=5&other=0`

@@ -20,6 +20,7 @@ import {
   formatPlainTextSummary,
   formatTaka,
   generateWhatIfScenarios,
+  parseDeepLinkInputs,
   TariffRates,
   UNIT_PRESETS,
 } from '../lib/tariff';
@@ -138,7 +139,11 @@ const TARIFF_FIELD_META: Array<{
 ];
 
 export function CalculatorSection() {
-  const [inputs, setInputs] = useState<BillInputs>(DEFAULT_BILL_INPUTS);
+  const [inputs, setInputs] = useState<BillInputs>(() =>
+    parseDeepLinkInputs(
+      typeof window !== 'undefined' ? window.location.search : ''
+    )
+  );
   const [rates, setRates] = useState<TariffRates>(BERC_JUNE_2026_RATES);
   const [tariffOpen, setTariffOpen] = useState(false);
   const [copied, setCopied] = useState(false);

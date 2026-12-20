@@ -4,11 +4,48 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+function createLocalApiMiddleware() {
+  return async (req: any, res: any, next: () => void) => {
+    const pathname = (req.url || '').split('?')[0];
+    if (pathname !== '/api/mcp' && pathname !== '/api/v1/calculate') {
+      next();
+      return;
+    }
+
+    try {
+      const target =
+        pathname === '/api/mcp'
+          ? path.resolve(__dirname, 'api/mcp.js')
+          : path.resolve(__dirname, 'api/v1/calculate.js');
+      const mod = await import(`${target}?t=${Date.now()}`);
+      await mod.default(req, res);
+    } catch (err) {
+      res.statusCode = 500;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.end(
+        JSON.stringify({
+          error: 'Internal Server Error',
+          message: err instanceof Error ? err.message : 'API middleware error',
+        })
+      );
+    }
+  };
+}
+
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'local-vercel-api-bridge',
+        configureServer(server) {
+          server.middlewares.use(createLocalApiMiddleware());
+        },
+        configurePreviewServer(server) {
+          server.middlewares.use(createLocalApiMiddleware());
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

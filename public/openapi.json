@@ -1,0 +1,176 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Electricity Bill Calculator BD API",
+    "version": "1.0.0",
+    "summary": "Calculate Bangladesh LT-A residential electricity bills using BERC June 2026 slab rates, VAT, and demand charge.",
+    "description": "Stateless REST endpoint backed by the BERC retail tariff order dated 3 June 2026 (4 June 2026 correction), LT-A residential. Estimate only, not an official utility bill. Actual DESCO, DPDC, NESCO, BPDB, or Palli Bidyut bills can differ due to meter rent, prepaid rebate, arrears, late fees, sanctioned load, and rounding—check your distributor bill and edit the rates if yours differ."
+  },
+  "servers": [
+    {
+      "url": "https://electricitybill.aitoolse.com",
+      "description": "Production server"
+    }
+  ],
+  "paths": {
+    "/api/v1/calculate": {
+      "post": {
+        "operationId": "calculateElectricityBill",
+        "summary": "Calculate Bangladesh residential electricity bill",
+        "description": "Computes energy charge (lifeline <=50 kWh or progressive slabs >50 kWh), demand charge, meter rent, adjustments, VAT, effective cost per kWh, and slab breakdown. Default rates: BERC retail tariff order dated 3 June 2026 (4 June 2026 correction), LT-A residential. Estimate only, not an official utility bill.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalculateBillRequest"
+              },
+              "example": {
+                "units": 250,
+                "sanctionedLoadKw": 2,
+                "demandChargeRate": 42,
+                "meterRent": 40,
+                "vatPercent": 5,
+                "otherCharges": 0
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Calculated electricity bill estimate with full slab breakdown",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculateBillResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or invalid input parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed (use POST)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload exceeds 16KB limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "TariffRates": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lifeline": { "type": "number", "minimum": 0, "default": 4.63 },
+          "step1": { "type": "number", "minimum": 0, "default": 5.26 },
+          "step2": { "type": "number", "minimum": 0, "default": 8.5 },
+          "step3": { "type": "number", "minimum": 0, "default": 9.1 },
+          "step4": { "type": "number", "minimum": 0, "default": 9.62 },
+          "step5": { "type": "number", "minimum": 0, "default": 15.01 },
+          "step6": { "type": "number", "minimum": 0, "default": 17.35 }
+        }
+      },
+      "CalculateBillRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["units"],
+        "properties": {
+          "units": { "type": "number", "minimum": 0, "description": "Monthly electricity consumption in kWh" },
+          "sanctionedLoadKw": { "type": "number", "minimum": 0, "default": 2 },
+          "demandChargeRate": { "type": "number", "minimum": 0, "default": 42 },
+          "meterRent": { "type": "number", "minimum": 0, "default": 40 },
+          "vatPercent": { "type": "number", "minimum": 0, "default": 5 },
+          "otherCharges": { "type": "number", "default": 0, "description": "May be negative for rebate" },
+          "rates": { "$ref": "#/components/schemas/TariffRates" }
+        }
+      },
+      "SlabBreakdownItem": {
+        "type": "object",
+        "required": ["slab", "unitsInSlab", "rate", "amount"],
+        "properties": {
+          "slab": { "type": "string" },
+          "unitsInSlab": { "type": "number" },
+          "rate": { "type": "number" },
+          "amount": { "type": "number" }
+        }
+      },
+      "CalculateBillResponse": {
+        "type": "object",
+        "required": [
+          "units",
+          "energyCharge",
+          "demandCharge",
+          "meterRent",
+          "otherCharges",
+          "subtotalBeforeVat",
+          "vatAmount",
+          "vatPercent",
+          "total",
+          "totalFormatted",
+          "effectivePerUnit",
+          "slabBreakdown",
+          "inputs",
+          "tariffSource",
+          "disclaimer",
+          "deepLinkUrl"
+        ],
+        "properties": {
+          "units": { "type": "number" },
+          "energyCharge": { "type": "number" },
+          "demandCharge": { "type": "number" },
+          "meterRent": { "type": "number" },
+          "otherCharges": { "type": "number" },
+          "subtotalBeforeVat": { "type": "number" },
+          "vatAmount": { "type": "number" },
+          "vatPercent": { "type": "number" },
+          "total": { "type": "number" },
+          "totalFormatted": { "type": "string" },
+          "effectivePerUnit": { "type": "number" },
+          "isLifeline": { "type": "boolean" },
+          "slabBreakdown": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/SlabBreakdownItem" }
+          },
+          "inputs": { "type": "object" },
+          "tariffSource": { "type": "string" },
+          "disclaimer": { "type": "string" },
+          "deepLinkUrl": { "type": "string", "format": "uri" }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["error", "message"],
+        "properties": {
+          "error": { "type": "string" },
+          "message": { "type": "string" }
+        }
+      }
+    }
+  }
+}
