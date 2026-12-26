@@ -496,11 +496,11 @@ export function ConnectApiSection() {
                 <span className="font-semibold text-slate-900">
                   demandChargeRate
                 </span>{' '}
-                (default 42 Tk/kW).
+                (default 42 BDT/kW).
               </li>
               <li>
                 <span className="font-semibold text-slate-900">meterRent</span>{' '}
-                (default 40 Tk),{' '}
+                (default 40 BDT),{' '}
                 <span className="font-semibold text-slate-900">vatPercent</span>{' '}
                 (default 5%).
               </li>

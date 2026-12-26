@@ -365,7 +365,7 @@ export function CalculatorSection() {
                   onChange={(v) => updateInput('demandRate', v)}
                   min={0}
                   step={0.5}
-                  unitLabel="Tk/kW"
+                  unitLabel="BDT/kW"
                 />
               </div>
 
@@ -377,7 +377,7 @@ export function CalculatorSection() {
                   onChange={(v) => updateInput('meterRent', v)}
                   min={0}
                   step={1}
-                  unitLabel="Tk/mo"
+                  unitLabel="BDT/mo"
                   hint="Set 0 if your distributor does not charge it / prepaid differs."
                 />
                 <NumberField
@@ -399,7 +399,7 @@ export function CalculatorSection() {
                 onChange={(v) => updateInput('otherAdjustment', v)}
                 allowNegative
                 step={1}
-                unitLabel="Tk"
+                unitLabel="BDT"
                 hint="Arrears, late fee, or enter a negative amount for a rebate."
               />
             </div>
@@ -418,7 +418,7 @@ export function CalculatorSection() {
                     className="h-4 w-4 text-violet-600"
                     aria-hidden="true"
                   />
-                  <span>Edit Tariff Slab Rates (Tk/kWh)</span>
+                  <span>Edit Tariff Slab Rates (BDT/kWh)</span>
                   {tariffOpen ? (
                     <ChevronUp className="h-4 w-4 text-slate-500" aria-hidden="true" />
                   ) : (
@@ -441,7 +441,7 @@ export function CalculatorSection() {
               {!tariffOpen && (
                 <p className="mt-1.5 text-xs text-slate-500 tabular-nums">
                   {isRatesDefault
-                    ? 'Using BERC June 2026 defaults: Lifeline ৳4.63 · Step 1 ৳5.26 · Step 2 ৳8.50 · Step 3 ৳9.10 · Step 4 ৳9.62 · Step 5 ৳15.01 · Step 6 ৳17.35'
+                    ? 'Using BERC June 2026 defaults: Lifeline BDT 4.63 · Step 1 BDT 5.26 · Step 2 BDT 8.50 · Step 3 BDT 9.10 · Step 4 BDT 9.62 · Step 5 BDT 15.01 · Step 6 BDT 17.35'
                     : 'Custom tariff rates active. Expand to view or edit all 7 slabs.'}
                 </p>
               )}
@@ -479,10 +479,10 @@ export function CalculatorSection() {
                                   Number.isFinite(val) ? val : 0
                                 );
                               }}
-                              className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 pr-9 text-right font-mono text-xs font-semibold text-slate-900 tabular-nums focus:border-violet-500 focus:ring-2 focus:ring-violet-500/15 focus:outline-none"
+                              className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 pr-11 text-right font-mono text-xs font-semibold text-slate-900 tabular-nums focus:border-violet-500 focus:ring-2 focus:ring-violet-500/15 focus:outline-none"
                             />
-                            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-400">
-                              ৳
+                            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-medium text-slate-400">
+                              BDT
                             </span>
                           </div>
                         </div>
@@ -513,8 +513,8 @@ export function CalculatorSection() {
               </strong>{' '}
               Bangladesh Energy Regulatory Commission (BERC) retail tariff order
               dated 3 June 2026, effective from the June 2026 billing cycle, with
-              the 4 June 2026 correction keeping lifeline (৳4.63) and first step
-              (৳5.26) unchanged. Demand charge LT-A residential ৳42/kW/month.
+              the 4 June 2026 correction keeping lifeline (BDT 4.63) and first step
+              (BDT 5.26) unchanged. Demand charge LT-A residential BDT 42/kW/month.
               Source:{' '}
               <a
                 href={BPDB_SOURCE_URL}
@@ -712,10 +712,10 @@ export function CalculatorSection() {
                             Units in slab
                           </th>
                           <th className="px-3 py-2 text-right font-semibold">
-                            Rate ৳/kWh
+                            Rate (BDT/kWh)
                           </th>
                           <th className="py-2 pl-3 text-right font-semibold">
-                            Amount ৳
+                            Amount (BDT)
                           </th>
                         </tr>
                       </thead>
@@ -806,7 +806,7 @@ export function CalculatorSection() {
                       Total Bill
                     </th>
                     <th className="py-2 pl-3 text-right font-semibold">
-                      ৳/kWh
+                      BDT/kWh
                     </th>
                   </tr>
                 </thead>

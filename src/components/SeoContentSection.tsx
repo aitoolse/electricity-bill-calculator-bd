@@ -6,43 +6,43 @@ const TARIFF_TABLE_ROWS = [
   {
     slab: 'Lifeline (0–50 units)',
     rule: 'Only when total monthly usage is 50 kWh or less',
-    rate: '৳4.63',
-    notes: 'Replaces Step 1; all units billed at ৳4.63',
+    rate: 'BDT 4.63',
+    notes: 'Replaces Step 1; all units billed at BDT 4.63',
   },
   {
     slab: 'Step 1 (0–75 units)',
     rule: 'First 75 units when total usage exceeds 50 kWh',
-    rate: '৳5.26',
-    notes: 'Maximum 75 units in this band (up to ৳394.50)',
+    rate: 'BDT 5.26',
+    notes: 'Maximum 75 units in this band (up to BDT 394.50)',
   },
   {
     slab: 'Step 2 (76–200 units)',
     rule: 'Next 125 units',
-    rate: '৳8.50',
-    notes: 'Maximum 125 units in this band (up to ৳1,062.50)',
+    rate: 'BDT 8.50',
+    notes: 'Maximum 125 units in this band (up to BDT 1,062.50)',
   },
   {
     slab: 'Step 3 (201–300 units)',
     rule: 'Next 100 units',
-    rate: '৳9.10',
-    notes: 'Maximum 100 units in this band (up to ৳910.00)',
+    rate: 'BDT 9.10',
+    notes: 'Maximum 100 units in this band (up to BDT 910.00)',
   },
   {
     slab: 'Step 4 (301–400 units)',
     rule: 'Next 100 units',
-    rate: '৳9.62',
-    notes: 'Maximum 100 units in this band (up to ৳962.00)',
+    rate: 'BDT 9.62',
+    notes: 'Maximum 100 units in this band (up to BDT 962.00)',
   },
   {
     slab: 'Step 5 (401–600 units)',
     rule: 'Next 200 units',
-    rate: '৳15.01',
-    notes: 'Major rate jump above 400 units (up to ৳3,002.00)',
+    rate: 'BDT 15.01',
+    notes: 'Major rate jump above 400 units (up to BDT 3,002.00)',
   },
   {
     slab: 'Step 6 (Above 600 units)',
     rule: 'All units beyond 600 kWh',
-    rate: '৳17.35',
+    rate: 'BDT 17.35',
     notes: 'Highest residential LT-A marginal slab rate',
   },
 ];
@@ -50,23 +50,23 @@ const TARIFF_TABLE_ROWS = [
 const FAQS = [
   {
     q: 'What is the current residential electricity unit price in Bangladesh?',
-    a: 'Under the BERC retail tariff order dated 3 June 2026 (with the 4 June 2026 correction), LT-A residential rates start at ৳4.63/kWh for lifeline users (≤50 units) and progress from ৳5.26/kWh (first 75 units) up to ৳17.35/kWh above 600 units.',
+    a: 'Under the BERC retail tariff order dated 3 June 2026 (with the 4 June 2026 correction), LT-A residential rates start at BDT 4.63/kWh for lifeline users (≤50 units) and progress from BDT 5.26/kWh (first 75 units) up to BDT 17.35/kWh above 600 units.',
   },
   {
     q: 'How is the 5% VAT calculated on my electricity bill?',
-    a: 'In Bangladesh, 5% VAT is applied to the subtotal before VAT—which includes your slab-based energy charge, monthly demand charge, meter rent, and applicable adjustments. For example, on a ৳2,036.00 subtotal, 5% VAT adds ৳101.80 for a ৳2,137.80 total.',
+    a: 'In Bangladesh, 5% VAT is applied to the subtotal before VAT—which includes your slab-based energy charge, monthly demand charge, meter rent, and applicable adjustments. For example, on a BDT 2,036.00 subtotal, 5% VAT adds BDT 101.80 for a BDT 2,137.80 total.',
   },
   {
     q: 'What is the demand charge and how is it calculated?',
-    a: 'The demand charge is a fixed monthly fee based on your connection’s sanctioned load (in kW), regardless of how many units you consume. For LT-A residential consumers, the standard BERC June 2026 rate is ৳42 per kW per month—so a 2 kW meter carries an ৳84.00 monthly demand charge.',
+    a: 'The demand charge is a fixed monthly fee based on your connection’s sanctioned load (in kW), regardless of how many units you consume. For LT-A residential consumers, the standard BERC June 2026 rate is BDT 42 per kW per month—so a 2 kW meter carries a BDT 84.00 monthly demand charge.',
   },
   {
     q: 'How does the 50-unit lifeline limit work?',
-    a: 'If your total monthly consumption is 50 kWh or lower, every unit is billed at the subsidized lifeline rate of ৳4.63/kWh. If you consume 51 kWh or more, you lose lifeline eligibility for that cycle and all units from 1 to 75 are billed at the Step 1 rate of ৳5.26/kWh.',
+    a: 'If your total monthly consumption is 50 kWh or lower, every unit is billed at the subsidized lifeline rate of BDT 4.63/kWh. If you consume 51 kWh or more, you lose lifeline eligibility for that cycle and all units from 1 to 75 are billed at the Step 1 rate of BDT 5.26/kWh.',
   },
   {
     q: 'Why might my DESCO, DPDC, BPDB, NESCO, or Palli Bidyut bill differ slightly?',
-    a: 'Utilities may apply different meter rents (or zero meter rent on certain single-phase or prepaid connections), arrears, late payment surcharges, minimum bill rules, rebate credits, or fractional paisa rounding. You can edit meter rent, demand rate, adjustments, and individual slab rates in the calculator above to match your bill.',
+    a: 'Utilities may apply different meter rents (or zero meter rent on certain single-phase or prepaid connections), arrears, late payment surcharges, minimum bill rules, rebate credits, or fractional cent rounding. You can edit meter rent, demand rate, adjustments, and individual slab rates in the calculator above to match your bill.',
   },
   {
     q: 'Is there a difference between prepaid and postpaid electricity bills?',
@@ -106,7 +106,7 @@ export function SeoContentSection() {
                 <th className="py-3 pr-4 font-semibold">Tariff Slab</th>
                 <th className="px-4 py-3 font-semibold">Unit Band Rule</th>
                 <th className="px-4 py-3 text-right font-semibold">
-                  Rate (Tk/kWh)
+                  Rate (BDT/kWh)
                 </th>
                 <th className="py-3 pl-4 font-semibold">Billing Notes</th>
               </tr>
@@ -132,7 +132,7 @@ export function SeoContentSection() {
                   Monthly fixed fee per kW of sanctioned load
                 </td>
                 <td className="px-4 py-3 text-right font-mono font-bold text-slate-900 tabular-nums whitespace-nowrap">
-                  ৳42.00 / kW
+                  BDT 42.00 / kW
                 </td>
                 <td className="py-3 pl-4 text-slate-600">
                   Charged monthly regardless of kWh used
@@ -145,9 +145,9 @@ export function SeoContentSection() {
         <p className="mt-4 text-xs leading-relaxed text-slate-500">
           Default rates: Bangladesh Energy Regulatory Commission (BERC) retail
           tariff order dated 3 June 2026, effective from the June 2026 billing
-          cycle, with the 4 June 2026 correction keeping lifeline (৳4.63) and
-          first step (৳5.26) unchanged. Demand charge LT-A residential
-          ৳42/kW/month. Source:{' '}
+          cycle, with the 4 June 2026 correction keeping lifeline (BDT 4.63) and
+          first step (BDT 5.26) unchanged. Demand charge LT-A residential
+          BDT 42/kW/month. Source:{' '}
           <a
             href={BPDB_SOURCE_URL}
             target="_blank"
@@ -180,16 +180,16 @@ export function SeoContentSection() {
                 1. Check Lifeline Eligibility (≤ 50 kWh):
               </strong>{' '}
               If monthly usage is 50 units or fewer, multiply all units by the
-              lifeline rate (৳4.63/kWh). Do not split into Step 1.
+              lifeline rate (BDT 4.63/kWh). Do not split into Step 1.
             </li>
             <li>
               <strong className="font-semibold text-slate-900">
                 2. Apply Progressive Slabs (&gt; 50 kWh):
               </strong>{' '}
               Distribute total units across cumulative bands—first 75 at Step 1
-              (৳5.26), next 125 at Step 2 (৳8.50), next 100 at Step 3 (৳9.10),
-              next 100 at Step 4 (৳9.62), next 200 at Step 5 (৳15.01), and any
-              remaining units at Step 6 (৳17.35).
+              (BDT 5.26), next 125 at Step 2 (BDT 8.50), next 100 at Step 3 (BDT 9.10),
+              next 100 at Step 4 (BDT 9.62), next 200 at Step 5 (BDT 15.01), and any
+              remaining units at Step 6 (BDT 17.35).
             </li>
             <li>
               <strong className="font-semibold text-slate-900">
@@ -197,7 +197,7 @@ export function SeoContentSection() {
               </strong>{' '}
               Calculate{' '}
               <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-800">
-                Demand Charge = Sanctioned Load (kW) × ৳42
+                Demand Charge = Sanctioned Load (kW) × BDT 42
               </code>
               , then add Meter Rent and any arrears or rebates.
             </li>
@@ -214,46 +214,46 @@ export function SeoContentSection() {
 
         <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 lg:col-span-6">
           <h3 className="text-lg font-bold text-slate-900">
-            Worked Example: 250 Units (2 kW Load, ৳40 Meter Rent, 5% VAT)
+            Worked Example: 250 Units (2 kW Load, BDT 40 Meter Rent, 5% VAT)
           </h3>
           <p className="mt-1.5 text-sm text-slate-600">
             Step-by-step math matching the calculator defaults:
           </p>
           <dl className="mt-4 divide-y divide-slate-100 text-sm">
             <div className="flex items-center justify-between py-2">
-              <dt className="text-slate-600">Step 1: 75 kWh × ৳5.26</dt>
+              <dt className="text-slate-600">Step 1: 75 kWh × BDT 5.26</dt>
               <dd className="font-mono font-medium text-slate-900 tabular-nums">
-                ৳394.50
+                BDT 394.50
               </dd>
             </div>
             <div className="flex items-center justify-between py-2">
-              <dt className="text-slate-600">Step 2: 125 kWh × ৳8.50</dt>
+              <dt className="text-slate-600">Step 2: 125 kWh × BDT 8.50</dt>
               <dd className="font-mono font-medium text-slate-900 tabular-nums">
-                ৳1,062.50
+                BDT 1,062.50
               </dd>
             </div>
             <div className="flex items-center justify-between py-2">
-              <dt className="text-slate-600">Step 3: 50 kWh × ৳9.10</dt>
+              <dt className="text-slate-600">Step 3: 50 kWh × BDT 9.10</dt>
               <dd className="font-mono font-medium text-slate-900 tabular-nums">
-                ৳455.00
+                BDT 455.00
               </dd>
             </div>
             <div className="flex items-center justify-between py-2">
               <dt className="font-semibold text-slate-800">Energy Charge</dt>
               <dd className="font-mono font-bold text-slate-900 tabular-nums">
-                ৳1,912.00
+                BDT 1,912.00
               </dd>
             </div>
             <div className="flex items-center justify-between py-2">
-              <dt className="text-slate-600">Demand Charge (2 kW × ৳42)</dt>
+              <dt className="text-slate-600">Demand Charge (2 kW × BDT 42)</dt>
               <dd className="font-mono font-medium text-slate-900 tabular-nums">
-                ৳84.00
+                BDT 84.00
               </dd>
             </div>
             <div className="flex items-center justify-between py-2">
               <dt className="text-slate-600">Meter Rent</dt>
               <dd className="font-mono font-medium text-slate-900 tabular-nums">
-                ৳40.00
+                BDT 40.00
               </dd>
             </div>
             <div className="flex items-center justify-between py-2">
@@ -261,19 +261,19 @@ export function SeoContentSection() {
                 Subtotal Before VAT
               </dt>
               <dd className="font-mono font-bold text-slate-900 tabular-nums">
-                ৳2,036.00
+                BDT 2,036.00
               </dd>
             </div>
             <div className="flex items-center justify-between py-2">
-              <dt className="text-slate-600">VAT (5% of ৳2,036.00)</dt>
+              <dt className="text-slate-600">VAT (5% of BDT 2,036.00)</dt>
               <dd className="font-mono font-medium text-slate-900 tabular-nums">
-                ৳101.80
+                BDT 101.80
               </dd>
             </div>
             <div className="flex items-center justify-between pt-3">
               <dt className="font-bold text-slate-900">Final Estimated Bill</dt>
               <dd className="font-mono text-base font-extrabold text-violet-700 tabular-nums">
-                ৳2,137.80
+                BDT 2,137.80
               </dd>
             </div>
           </dl>
@@ -292,10 +292,10 @@ export function SeoContentSection() {
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             Your demand charge pays for the grid capacity reserved for your
             meter’s sanctioned load (measured in kW). Even if your apartment is
-            vacant for a month and uses 0 kWh, your utility bills ৳42 per kW of
-            sanctioned load. Checking your sanctioned load on your meter paper
-            or bill ensures you are not paying for more kW capacity than your
-            household needs.
+            vacant for a month and uses 0 kWh, your utility bills BDT 42 per kW
+            of sanctioned load. Checking your sanctioned load on your meter
+            paper or bill ensures you are not paying for more kW capacity than
+            your household needs.
           </p>
         </article>
 
@@ -305,14 +305,14 @@ export function SeoContentSection() {
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             Up to 400 kWh, the marginal unit rate increases gradually—from
-            ৳8.50 (Step 2) to ৳9.10 (Step 3) and ৳9.62 (Step 4). Crossing 400
-            kWh pushes additional units into Step 5 at{' '}
+            BDT 8.50 (Step 2) to BDT 9.10 (Step 3) and BDT 9.62 (Step 4). Crossing
+            400 kWh pushes additional units into Step 5 at{' '}
             <strong className="font-semibold text-slate-900">
-              ৳15.01/kWh
+              BDT 15.01/kWh
             </strong>
-            —a 56% jump per unit—and above 600 kWh rises further to ৳17.35/kWh.
-            Running multiple air conditioners in summer often pushes households
-            into Step 5 and Step 6.
+            —a 56% jump per unit—and above 600 kWh rises further to BDT
+            17.35/kWh. Running multiple air conditioners in summer often pushes
+            households into Step 5 and Step 6.
           </p>
         </article>
 
@@ -321,11 +321,12 @@ export function SeoContentSection() {
             Lifeline Explained (≤ 50 Units)
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            The lifeline slab (৳4.63/kWh) supports low-consumption households.
-            If your monthly reading is 50 units, energy costs ৳231.50 (total
-            ৳373.28 with 2 kW load, ৳40 meter rent, and 5% VAT). However, at 51
-            units, the entire consumption moves to Step 1 (৳5.26/kWh), so staying
-            at or under 50 units keeps bills noticeably lower.
+            The lifeline slab (BDT 4.63/kWh) supports low-consumption
+            households. If your monthly reading is 50 units, energy costs BDT
+            231.50 (total BDT 373.28 with 2 kW load, BDT 40 meter rent, and 5%
+            VAT). However, at 51 units, the entire consumption moves to Step 1
+            (BDT 5.26/kWh), so staying at or under 50 units keeps bills
+            noticeably lower.
           </p>
         </article>
 

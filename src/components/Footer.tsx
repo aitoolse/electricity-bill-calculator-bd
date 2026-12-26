@@ -81,8 +81,9 @@ export function Footer() {
         <div className="mt-8 flex flex-col gap-2 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 AiToolsE. All rights reserved.</p>
           <p>
-            Calculations run locally in your browser using BERC June 2026 residential
-            tariff defaults.
+            Your numbers never leave your browser. Like most websites, we use
+            Google Analytics and Microsoft Clarity (via Google Tag Manager) to
+            count visits and improve the tool.
           </p>
         </div>
       </div>

@@ -26,7 +26,7 @@ const CALCULATE_TOOL = {
   name: 'calculate_electricity_bill',
   title: 'Calculate Bangladesh Electricity Bill (BERC June 2026)',
   description:
-    'Calculate an estimated Bangladesh LT-A residential electricity bill in BDT (৳) using the BERC retail tariff order dated 3 June 2026 (4 June 2026 correction), including progressive slab charges (or ≤50 kWh lifeline rate), demand charge, meter rent, adjustments, and 5% VAT. Estimate only, not an official utility bill.',
+    'Calculate an estimated Bangladesh LT-A residential electricity bill in BDT using the BERC retail tariff order dated 3 June 2026 (4 June 2026 correction), including progressive slab charges (or ≤50 kWh lifeline rate), demand charge, meter rent, adjustments, and 5% VAT. Estimate only, not an official utility bill.',
   inputSchema: {
     type: 'object',
     additionalProperties: false,
@@ -47,13 +47,13 @@ const CALCULATE_TOOL = {
         type: 'number',
         minimum: 0,
         default: DEFAULT_DEMAND_RATE,
-        description: 'Demand charge rate in Tk/kW/month (default: 42).',
+        description: 'Demand charge rate in BDT/kW/month (default: 42).',
       },
       meterRent: {
         type: 'number',
         minimum: 0,
         default: DEFAULT_METER_RENT,
-        description: 'Monthly meter rent in Tk (default: 40). Set 0 if waived/prepaid.',
+        description: 'Monthly meter rent in BDT (default: 40). Set 0 if waived/prepaid.',
       },
       vatPercent: {
         type: 'number',
@@ -65,13 +65,13 @@ const CALCULATE_TOOL = {
         type: 'number',
         default: DEFAULT_OTHER_CHARGES,
         description:
-          'Other charges or adjustments in Tk (default: 0). May be negative for a rebate.',
+          'Other charges or adjustments in BDT (default: 0). May be negative for a rebate.',
       },
       rates: {
         type: 'object',
         additionalProperties: false,
         description:
-          'Optional slab rate overrides in Tk/kWh (defaults: BERC June 2026 LT-A residential).',
+          'Optional slab rate overrides in BDT/kWh (defaults: BERC June 2026 LT-A residential).',
         properties: {
           lifeline: { type: 'number', minimum: 0, default: BERC_JUNE_2026_RATES.lifeline },
           step1: { type: 'number', minimum: 0, default: BERC_JUNE_2026_RATES.step1 },
